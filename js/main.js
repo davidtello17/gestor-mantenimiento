@@ -6,6 +6,8 @@ const form = document.getElementById('order-form')
 const formTitle = document.getElementById('form-title')
 const submitButton = document.getElementById('submit-button')
 const cancelButton = document.getElementById('cancel-button')
+const costInput = document.getElementById('cost')
+const costCop = document.getElementById('cost-cop')
 const ordersContainer = document.getElementById('orders')
 const ordersEmpty = document.getElementById('orders-empty')
 const ordersCount = document.getElementById('orders-count')
@@ -72,6 +74,11 @@ function llenarFormulario(orden) {
   Object.entries(campos).forEach(([idCampo, propiedad]) => {
     document.getElementById(idCampo).value = orden[propiedad]
   })
+  actualizarCostoCop()
+}
+
+function actualizarCostoCop() {
+  costCop.textContent = `≈ ${formatoCOP(aCOP(Number(costInput.value) || 0))}`
 }
 
 function empezarEdicion(id) {
@@ -88,13 +95,10 @@ function terminarEdicion() {
   idEditando = null
   form.reset()
   document.getElementById('date').value = hoy()
+  actualizarCostoCop()
   formTitle.textContent = 'Nueva orden de servicio'
   submitButton.innerHTML = '<i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Guardar orden'
   cancelButton.hidden = true
-}
-
-function formatoUSD(valor) {
-  return valor.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 }
 
 function hoy() {
@@ -158,7 +162,7 @@ function crearTarjeta(orden) {
     <p class="order__issue"></p>
     <dl class="order__details">
       <div><dt>Ingreso</dt><dd>${orden.fecha}</dd></div>
-      <div><dt>Costo</dt><dd>${formatoUSD(orden.costo)}</dd></div>
+      <div><dt>Costo</dt><dd>${formatoUSD(orden.costo)}<br><small>${formatoCOP(aCOP(orden.costo))}</small></dd></div>
     </dl>
     <footer class="order__actions">
       <button class="order__button order__button--edit" data-action="edit"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>
@@ -181,7 +185,7 @@ function renderEstadisticas() {
   document.getElementById('stat-repair').textContent = contar('En reparación')
   document.getElementById('stat-ready').textContent = contar('Listo')
   document.getElementById('stat-delivered').textContent = contar('Entregado')
-  document.getElementById('stat-money').textContent = formatoUSD(totalUsd)
+  document.getElementById('stat-money').textContent = formatoCOP(aCOP(totalUsd))
 }
 
 function render() {
@@ -213,6 +217,7 @@ form.addEventListener('submit', (event) => {
 })
 
 cancelButton.addEventListener('click', terminarEdicion)
+costInput.addEventListener('input', actualizarCostoCop)
 
 // Filtros: se vuelve a pintar cada vez que cambian
 searchInput.addEventListener('input', render)
@@ -245,6 +250,12 @@ ordersContainer.addEventListener('change', (event) => {
   const id = Number(event.target.closest('.order').dataset.id)
   cambiarEstado(id, event.target.value)
   guardarOrdenes()
+  render()
+})
+
+// Cuando llega la tasa del día, se actualizan los valores en COP
+document.addEventListener('tasa-lista', () => {
+  actualizarCostoCop()
   render()
 })
 
