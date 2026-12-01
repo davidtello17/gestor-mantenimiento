@@ -97,9 +97,35 @@
             </section>
 
             <section class="orders-panel">
+                <div class="filters">
+                    <div class="filters__search">
+                        <i class="fa-solid fa-magnifying-glass filters__search-icon" aria-hidden="true"></i>
+                        <input type="search" id="search" class="filters__input filters__input--search"
+                            placeholder="Buscar por cliente, marca o serial..." aria-label="Buscar">
+                    </div>
+                    <select id="filter-type" class="filters__input" aria-label="Filtrar por tipo">
+                        <option value="">Todos los tipos</option>
+                        <option value="Motor eléctrico">Motor eléctrico</option>
+                        <option value="Variador de frecuencia">Variador de frecuencia</option>
+                        <option value="PLC">PLC</option>
+                        <option value="Fuente de alimentación">Fuente de alimentación</option>
+                        <option value="Bomba">Bomba</option>
+                        <option value="Compresor">Compresor</option>
+                        <option value="Tablero eléctrico">Tablero eléctrico</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    <select id="filter-status" class="filters__input" aria-label="Filtrar por estado">
+                        <option value="">Todos los estados</option>
+                        <option value="En revisión">En revisión</option>
+                        <option value="En reparación">En reparación</option>
+                        <option value="Listo">Listo</option>
+                        <option value="Entregado">Entregado</option>
+                    </select>
+                </div>
+
                 <h2 class="orders-panel__title">Órdenes (<span id="orders-count">0</span>)</h2>
                 <div class="orders" id="orders"></div>
-                <p class="orders__empty" id="orders-empty" hidden>No hay órdenes registradas.</p>
+                <p class="orders__empty" id="orders-empty" hidden>No hay órdenes que coincidan.</p>
             </section>
         </div>
     </main>

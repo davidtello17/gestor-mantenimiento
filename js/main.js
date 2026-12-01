@@ -9,6 +9,9 @@ const cancelButton = document.getElementById('cancel-button')
 const ordersContainer = document.getElementById('orders')
 const ordersEmpty = document.getElementById('orders-empty')
 const ordersCount = document.getElementById('orders-count')
+const searchInput = document.getElementById('search')
+const filterType = document.getElementById('filter-type')
+const filterStatus = document.getElementById('filter-status')
 
 // Relación: id del campo en el HTML → propiedad de la orden
 const campos = {
@@ -117,6 +120,22 @@ function cambiarEstado(id, estado) {
   ordenes = ordenes.map((o) => (o.id === id ? { ...o, estado } : o))
 }
 
+// ===== Filtros =====
+function ordenesFiltradas() {
+  const texto = searchInput.value.trim().toLowerCase()
+  const tipo = filterType.value
+  const estado = filterStatus.value
+
+  return ordenes.filter((o) => {
+    const coincideTexto = [o.cliente, o.marca, o.serial].some((valor) =>
+      valor.toLowerCase().includes(texto)
+    )
+    const coincideTipo = !tipo || o.tipo === tipo
+    const coincideEstado = !estado || o.estado === estado
+    return coincideTexto && coincideTipo && coincideEstado
+  })
+}
+
 // ===== Pintar en pantalla =====
 function crearTarjeta(orden) {
   const tarjeta = document.createElement('article')
@@ -154,7 +173,7 @@ function crearTarjeta(orden) {
 }
 
 function render() {
-  const lista = ordenes
+  const lista = ordenesFiltradas()
   ordersContainer.innerHTML = ''
   lista
     .slice()
@@ -181,6 +200,11 @@ form.addEventListener('submit', (event) => {
 })
 
 cancelButton.addEventListener('click', terminarEdicion)
+
+// Filtros: se vuelve a pintar cada vez que cambian
+searchInput.addEventListener('input', render)
+filterType.addEventListener('change', render)
+filterStatus.addEventListener('change', render)
 
 // Delegación de eventos en el contenedor de órdenes
 ordersContainer.addEventListener('click', (event) => {
