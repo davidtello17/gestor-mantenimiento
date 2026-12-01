@@ -22,6 +22,39 @@
     </header>
 
     <main class="main">
+        <section class="stats" aria-label="Resumen de órdenes">
+            <article class="stats__card">
+                <i class="fa-solid fa-clipboard-list stats__icon" aria-hidden="true"></i>
+                <p class="stats__value" id="stat-total">0</p>
+                <p class="stats__label">Órdenes</p>
+            </article>
+            <article class="stats__card stats__card--review">
+                <i class="fa-solid fa-magnifying-glass stats__icon" aria-hidden="true"></i>
+                <p class="stats__value" id="stat-review">0</p>
+                <p class="stats__label">En revisión</p>
+            </article>
+            <article class="stats__card stats__card--repair">
+                <i class="fa-solid fa-gears stats__icon" aria-hidden="true"></i>
+                <p class="stats__value" id="stat-repair">0</p>
+                <p class="stats__label">En reparación</p>
+            </article>
+            <article class="stats__card stats__card--ready">
+                <i class="fa-solid fa-circle-check stats__icon" aria-hidden="true"></i>
+                <p class="stats__value" id="stat-ready">0</p>
+                <p class="stats__label">Listos</p>
+            </article>
+            <article class="stats__card stats__card--delivered">
+                <i class="fa-solid fa-truck stats__icon" aria-hidden="true"></i>
+                <p class="stats__value" id="stat-delivered">0</p>
+                <p class="stats__label">Entregados</p>
+            </article>
+            <article class="stats__card stats__card--money">
+                <i class="fa-solid fa-sack-dollar stats__icon" aria-hidden="true"></i>
+                <p class="stats__value" id="stat-money">$0</p>
+                <p class="stats__label">Total en USD</p>
+            </article>
+        </section>
+
         <div class="main__layout">
             <section class="order-form">
                 <h2 class="order-form__title" id="form-title">Nueva orden de servicio</h2>

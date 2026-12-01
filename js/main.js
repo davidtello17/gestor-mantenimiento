@@ -172,6 +172,18 @@ function crearTarjeta(orden) {
   return tarjeta
 }
 
+function renderEstadisticas() {
+  const contar = (estado) => ordenes.filter((o) => o.estado === estado).length
+  const totalUsd = ordenes.reduce((suma, o) => suma + o.costo, 0)
+
+  document.getElementById('stat-total').textContent = ordenes.length
+  document.getElementById('stat-review').textContent = contar('En revisión')
+  document.getElementById('stat-repair').textContent = contar('En reparación')
+  document.getElementById('stat-ready').textContent = contar('Listo')
+  document.getElementById('stat-delivered').textContent = contar('Entregado')
+  document.getElementById('stat-money').textContent = formatoUSD(totalUsd)
+}
+
 function render() {
   const lista = ordenesFiltradas()
   ordersContainer.innerHTML = ''
@@ -182,6 +194,7 @@ function render() {
 
   ordersCount.textContent = lista.length
   ordersEmpty.hidden = lista.length > 0
+  renderEstadisticas()
 }
 
 // ===== Eventos =====
