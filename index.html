@@ -7,6 +7,7 @@
     <title>Gestor de Mantenimiento</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/currency.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -19,9 +20,46 @@
                 <p class="header__subtitle">Órdenes de servicio de equipos industriales</p>
             </div>
         </div>
+        <p class="header__rate" id="rate" role="status">
+            <i class="fa-solid fa-dollar-sign" aria-hidden="true"></i>
+            <span id="rate-text">Consultando tasa USD → COP...</span>
+        </p>
     </header>
 
     <main class="main">
+        <section class="stats" aria-label="Resumen de órdenes">
+            <article class="stats__card">
+                <i class="fa-solid fa-clipboard-list stats__icon" aria-hidden="true"></i>
+                <p class="stats__value" id="stat-total">0</p>
+                <p class="stats__label">Órdenes</p>
+            </article>
+            <article class="stats__card stats__card--review">
+                <i class="fa-solid fa-magnifying-glass stats__icon" aria-hidden="true"></i>
+                <p class="stats__value" id="stat-review">0</p>
+                <p class="stats__label">En revisión</p>
+            </article>
+            <article class="stats__card stats__card--repair">
+                <i class="fa-solid fa-gears stats__icon" aria-hidden="true"></i>
+                <p class="stats__value" id="stat-repair">0</p>
+                <p class="stats__label">En reparación</p>
+            </article>
+            <article class="stats__card stats__card--ready">
+                <i class="fa-solid fa-circle-check stats__icon" aria-hidden="true"></i>
+                <p class="stats__value" id="stat-ready">0</p>
+                <p class="stats__label">Listos</p>
+            </article>
+            <article class="stats__card stats__card--delivered">
+                <i class="fa-solid fa-truck stats__icon" aria-hidden="true"></i>
+                <p class="stats__value" id="stat-delivered">0</p>
+                <p class="stats__label">Entregados</p>
+            </article>
+            <article class="stats__card stats__card--money">
+                <i class="fa-solid fa-sack-dollar stats__icon" aria-hidden="true"></i>
+                <p class="stats__value" id="stat-money">$0</p>
+                <p class="stats__label">Total en COP</p>
+            </article>
+        </section>
+
         <div class="main__layout">
             <section class="order-form">
                 <h2 class="order-form__title" id="form-title">Nueva orden de servicio</h2>
@@ -83,6 +121,7 @@
                     <div class="order-form__field">
                         <label for="cost" class="order-form__label">Costo (USD)</label>
                         <input type="number" id="cost" class="order-form__input" min="0" step="0.01" required>
+                        <p class="order-form__hint" id="cost-cop">≈ $0 COP</p>
                     </div>
 
                     <div class="order-form__actions">
@@ -97,9 +136,35 @@
             </section>
 
             <section class="orders-panel">
+                <div class="filters">
+                    <div class="filters__search">
+                        <i class="fa-solid fa-magnifying-glass filters__search-icon" aria-hidden="true"></i>
+                        <input type="search" id="search" class="filters__input filters__input--search"
+                            placeholder="Buscar por cliente, marca o serial..." aria-label="Buscar">
+                    </div>
+                    <select id="filter-type" class="filters__input" aria-label="Filtrar por tipo">
+                        <option value="">Todos los tipos</option>
+                        <option value="Motor eléctrico">Motor eléctrico</option>
+                        <option value="Variador de frecuencia">Variador de frecuencia</option>
+                        <option value="PLC">PLC</option>
+                        <option value="Fuente de alimentación">Fuente de alimentación</option>
+                        <option value="Bomba">Bomba</option>
+                        <option value="Compresor">Compresor</option>
+                        <option value="Tablero eléctrico">Tablero eléctrico</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    <select id="filter-status" class="filters__input" aria-label="Filtrar por estado">
+                        <option value="">Todos los estados</option>
+                        <option value="En revisión">En revisión</option>
+                        <option value="En reparación">En reparación</option>
+                        <option value="Listo">Listo</option>
+                        <option value="Entregado">Entregado</option>
+                    </select>
+                </div>
+
                 <h2 class="orders-panel__title">Órdenes (<span id="orders-count">0</span>)</h2>
                 <div class="orders" id="orders"></div>
-                <p class="orders__empty" id="orders-empty" hidden>No hay órdenes registradas.</p>
+                <p class="orders__empty" id="orders-empty" hidden>No hay órdenes que coincidan.</p>
             </section>
         </div>
     </main>
